@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ION QUEST — イオン式マスター</title>
+  <meta name="description" content="高校化学のイオン(価数・陽イオン・陰イオン)をグラスUIの美しいクイズで完全マスター" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+JP:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/glass.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <main class="container">
+    <!-- ===== ヒーロー ===== -->
+    <header class="hero" id="hero-section">
+      <span class="floating-ion glass formula anim-float" style="top:8%; left:6%;">Na<sup>+</sup></span>
+      <span class="floating-ion glass formula anim-float" style="top:18%; right:8%; animation-delay:1.2s;">SO<sub>4</sub><sup>2−</sup></span>
+      <span class="floating-ion glass formula anim-float" style="bottom:12%; left:12%; animation-delay:2.4s;">NH<sub>4</sub><sup>+</sup></span>
+      <span class="floating-ion glass formula anim-float" style="bottom:20%; right:14%; animation-delay:3.1s;">Cl<sup>−</sup></span>
+
+      <h1 class="anim-fade-in-up">
+        <span class="grad-text anim-glow-text">ION QUEST</span><br />
+        <span style="font-size:0.55em;">イオン式を、ゲームのように極める。</span>
+      </h1>
+      <p class="hero-sub anim-fade-in-up delay-1">
+        教科書「表5 イオンの価数と陽イオン・陰イオン」収録の全29イオンを、
+        7つのクイズモード・フラッシュカード・統計分析・実績システムで完全マスター。
+      </p>
+      <div class="hero-actions anim-fade-in-up delay-2">
+        <a class="glass-btn btn-primary btn-lg" href="quiz.html"><i class="fa-solid fa-bolt"></i> クイズに挑戦</a>
+        <a class="glass-btn btn-lg" href="study.html"><i class="fa-solid fa-book-open"></i> まずは学習</a>
+      </div>
+    </header>
+
+    <!-- ===== 統計サマリー ===== -->
+    <section aria-label="学習サマリー">
+      <div class="stats-grid">
+        <article class="stat-card glass glass-shine anim-fade-in-up delay-1">
+          <span class="glass-icon icon-cyan"><i class="fa-solid fa-gamepad"></i></span>
+          <div><div class="stat-value" id="sum-sessions">0</div><div class="stat-label">プレイ回数</div></div>
+        </article>
+        <article class="stat-card glass glass-shine anim-fade-in-up delay-2">
+          <span class="glass-icon icon-emerald"><i class="fa-solid fa-bullseye"></i></span>
+          <div><div class="stat-value" id="sum-accuracy">0%</div><div class="stat-label">通算正答率</div></div>
+        </article>
+        <article class="stat-card glass glass-shine anim-fade-in-up delay-3">
+          <span class="glass-icon icon-violet"><i class="fa-solid fa-star"></i></span>
+          <div><div class="stat-value" id="sum-best">0</div><div class="stat-label">最高スコア</div></div>
+        </article>
+        <article class="stat-card glass glass-shine anim-fade-in-up delay-4">
+          <span class="glass-icon icon-amber"><i class="fa-solid fa-fire"></i></span>
+          <div><div class="stat-value" id="sum-streak">0日</div><div class="stat-label">連続学習</div></div>
+        </article>
+        <article class="stat-card glass glass-shine anim-fade-in-up delay-5">
+          <span class="glass-icon icon-rose"><i class="fa-solid fa-trophy"></i></span>
+          <div><div class="stat-value" id="sum-ach">0/16</div><div class="stat-label">実績解除</div></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== クイックアクセス ===== -->
+    <section aria-label="クイックアクセス">
+      <h2 class="section-title anim-fade-in-up"><span class="glass-icon icon-sm icon-cyan"><i class="fa-solid fa-rocket"></i></span>クイックスタート</h2>
+      <div class="mode-grid" id="quick-modes"><!-- JSで生成 --></div>
+    </section>
+
+    <!-- ===== 最近の記録 ===== -->
+    <section aria-label="最近のチャレンジ記録">
+      <h2 class="section-title anim-fade-in-up"><span class="glass-icon icon-sm icon-violet"><i class="fa-solid fa-clock-rotate-left"></i></span>最近のチャレンジ</h2>
+      <div class="glass glass-shine anim-fade-in-up" style="padding:10px 18px 18px; overflow-x:auto;">
+        <table class="history-table" id="recent-table">
+          <thead>
+            <tr><th>日時</th><th>モード</th><th>スコア</th><th>正答率</th><th>コンボ</th></tr>
+          </thead>
+          <tbody id="recent-tbody">
+            <tr><td colspan="5" style="text-align:center; color:var(--text-tertiary); padding:28px;">まだ記録がありません。最初のクイズに挑戦しよう!</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    ION QUEST — イオン式マスター ⚛<br />
+    収録: 1価〜3価の陽イオン・陰イオン 全29種(多原子イオン含む)
+  </footer>
+
+  <script src="js/ions.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/achievements.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/background.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

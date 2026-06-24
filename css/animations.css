@@ -1,0 +1,196 @@
+/* ============================================================
+   animations.css — アニメーション定義
+   ============================================================ */
+
+/* ---------- キーフレーム ---------- */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(26px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scale-pop {
+  0%   { opacity: 0; transform: scale(0.7); }
+  70%  { transform: scale(1.06); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-16px) rotate(2deg); }
+}
+@keyframes orb-drift-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(60px, -50px) scale(1.12); }
+  66%      { transform: translate(-40px, 35px) scale(0.92); }
+}
+@keyframes orb-drift-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  40%      { transform: translate(-70px, 40px) scale(1.08); }
+  75%      { transform: translate(45px, -30px) scale(0.95); }
+}
+@keyframes orb-drift-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(35px, 55px) scale(1.15); }
+}
+@keyframes progress-sheen {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(100%); }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(9px); }
+  60% { transform: translateX(-7px); }
+  80% { transform: translateX(5px); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 18px rgba(103, 232, 249, 0.35); }
+  50%      { box-shadow: 0 0 36px rgba(103, 232, 249, 0.7); }
+}
+@keyframes correct-flash {
+  0%   { background: rgba(52, 211, 153, 0); }
+  30%  { background: rgba(52, 211, 153, 0.28); }
+  100% { background: rgba(52, 211, 153, 0); }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes combo-pop {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.45) rotate(-4deg); }
+  70%  { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+@keyframes count-bounce {
+  0%   { transform: translateY(0); }
+  40%  { transform: translateY(-9px); }
+  100% { transform: translateY(0); }
+}
+@keyframes flip-in {
+  from { transform: rotateY(90deg); opacity: 0; }
+  to   { transform: rotateY(0deg); opacity: 1; }
+}
+@keyframes glow-text {
+  0%, 100% { text-shadow: 0 0 14px rgba(129, 140, 248, 0.5); }
+  50%      { text-shadow: 0 0 30px rgba(129, 140, 248, 0.95), 0 0 60px rgba(103, 232, 249, 0.5); }
+}
+@keyframes timer-warning {
+  0%, 100% { color: var(--accent-rose); transform: scale(1); }
+  50%      { color: #fff; transform: scale(1.12); }
+}
+@keyframes confetti-fall {
+  0%   { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0.2; }
+}
+@keyframes badge-unlock {
+  0%   { transform: scale(0) rotate(-30deg); opacity: 0; }
+  60%  { transform: scale(1.25) rotate(8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+@keyframes ripple-out {
+  from { transform: scale(0); opacity: 0.6; }
+  to   { transform: scale(3.2); opacity: 0; }
+}
+@keyframes streak-fire {
+  0%, 100% { transform: scale(1) rotate(-3deg); }
+  50%      { transform: scale(1.15) rotate(3deg); }
+}
+
+/* ---------- ユーティリティクラス ---------- */
+.anim-fade-in-up { animation: fade-in-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-fade-in    { animation: fade-in 0.6s ease both; }
+.anim-scale-pop  { animation: scale-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.anim-flip-in    { animation: flip-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-shake      { animation: shake 0.5s ease both; }
+.anim-combo      { animation: combo-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.anim-float      { animation: float-slow 7s ease-in-out infinite; }
+.anim-glow-text  { animation: glow-text 3s ease-in-out infinite; }
+
+.delay-1 { animation-delay: 0.08s; }
+.delay-2 { animation-delay: 0.16s; }
+.delay-3 { animation-delay: 0.24s; }
+.delay-4 { animation-delay: 0.32s; }
+.delay-5 { animation-delay: 0.40s; }
+.delay-6 { animation-delay: 0.48s; }
+.delay-7 { animation-delay: 0.56s; }
+.delay-8 { animation-delay: 0.64s; }
+
+/* ---------- 背景オーブ ---------- */
+.bg-orbs {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+}
+.bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.5;
+}
+.bg-orb.orb-1 {
+  width: 520px; height: 520px;
+  top: -140px; left: -110px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.55), transparent 70%);
+  animation: orb-drift-1 24s ease-in-out infinite;
+}
+.bg-orb.orb-2 {
+  width: 460px; height: 460px;
+  bottom: -130px; right: -90px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.5), transparent 70%);
+  animation: orb-drift-2 30s ease-in-out infinite;
+}
+.bg-orb.orb-3 {
+  width: 380px; height: 380px;
+  top: 38%; left: 56%;
+  background: radial-gradient(circle, rgba(244, 114, 182, 0.34), transparent 70%);
+  animation: orb-drift-3 27s ease-in-out infinite;
+}
+.bg-orb.orb-4 {
+  width: 300px; height: 300px;
+  top: 60%; left: 8%;
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.3), transparent 70%);
+  animation: orb-drift-1 36s ease-in-out infinite reverse;
+}
+
+/* パーティクルキャンバス */
+#particle-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* 紙吹雪 */
+.confetti-piece {
+  position: fixed;
+  top: -20px;
+  width: 10px; height: 16px;
+  z-index: 2000;
+  pointer-events: none;
+  animation: confetti-fall linear forwards;
+}
+
+/* リップルエフェクト */
+.ripple-fx {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  width: 90px; height: 90px;
+  margin: -45px 0 0 -45px;
+  animation: ripple-out 0.65s ease-out forwards;
+  pointer-events: none;
+}
+
+/* prefers-reduced-motion 対応 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

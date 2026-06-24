@@ -1,0 +1,341 @@
+/* ============================================================
+   glass.css — グラスモーフィズム デザインシステム
+   ============================================================ */
+
+:root {
+  /* ガラス基調カラー */
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-bg-strong: rgba(255, 255, 255, 0.14);
+  --glass-bg-soft: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-border-strong: rgba(255, 255, 255, 0.32);
+  --glass-shadow: 0 8px 32px rgba(2, 8, 30, 0.35);
+  --glass-shadow-hover: 0 16px 48px rgba(2, 8, 30, 0.45);
+  --glass-blur: 18px;
+
+  /* アクセント */
+  --accent-cyan: #67e8f9;
+  --accent-blue: #60a5fa;
+  --accent-violet: #a78bfa;
+  --accent-pink: #f472b6;
+  --accent-emerald: #34d399;
+  --accent-amber: #fbbf24;
+  --accent-rose: #fb7185;
+
+  /* テキスト */
+  --text-primary: rgba(255, 255, 255, 0.95);
+  --text-secondary: rgba(255, 255, 255, 0.66);
+  --text-tertiary: rgba(255, 255, 255, 0.42);
+
+  /* グラデーション */
+  --grad-main: linear-gradient(135deg, #67e8f9 0%, #818cf8 50%, #c084fc 100%);
+  --grad-success: linear-gradient(135deg, #34d399, #22d3ee);
+  --grad-danger: linear-gradient(135deg, #fb7185, #f472b6);
+  --grad-gold: linear-gradient(135deg, #fde047, #fb923c);
+
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-xl: 34px;
+}
+
+/* ---------- ガラスパネル基本 ---------- */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 35%, transparent 60%);
+  pointer-events: none;
+}
+
+.glass-strong {
+  background: var(--glass-bg-strong);
+  border-color: var(--glass-border-strong);
+}
+
+.glass-soft { background: var(--glass-bg-soft); }
+
+/* 上端の光のライン */
+.glass-shine {
+  position: relative;
+}
+.glass-shine::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 8%; right: 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+  pointer-events: none;
+}
+
+/* ---------- ガラスカード(インタラクティブ) ---------- */
+.glass-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+  cursor: pointer;
+}
+.glass-card:hover {
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: var(--glass-shadow-hover), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  border-color: var(--glass-border-strong);
+  background: var(--glass-bg-strong);
+}
+.glass-card:active { transform: translateY(-2px) scale(0.99); }
+
+/* ---------- ガラスボタン ---------- */
+.glass-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  padding: 0.8em 1.7em;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  box-shadow: 0 4px 18px rgba(2, 8, 30, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  text-decoration: none;
+}
+.glass-btn::before {
+  content: "";
+  position: absolute;
+  top: 0; left: -80%;
+  width: 60%; height: 100%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+.glass-btn:hover { 
+  transform: translateY(-2px);
+  background: var(--glass-bg-strong);
+  border-color: var(--glass-border-strong);
+  box-shadow: 0 8px 28px rgba(2, 8, 30, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+.glass-btn:hover::before { left: 120%; }
+.glass-btn:active { transform: translateY(0) scale(0.97); }
+
+.glass-btn.btn-primary {
+  background: linear-gradient(135deg, rgba(103, 232, 249, 0.22), rgba(167, 139, 250, 0.25));
+  border-color: rgba(129, 140, 248, 0.5);
+}
+.glass-btn.btn-success {
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.22), rgba(34, 211, 238, 0.2));
+  border-color: rgba(52, 211, 153, 0.5);
+}
+.glass-btn.btn-danger {
+  background: linear-gradient(135deg, rgba(251, 113, 133, 0.22), rgba(244, 114, 182, 0.2));
+  border-color: rgba(251, 113, 133, 0.5);
+}
+.glass-btn.btn-sm { padding: 0.5em 1.1em; font-size: 0.85rem; }
+.glass-btn.btn-lg { padding: 1em 2.4em; font-size: 1.15rem; }
+.glass-btn:disabled { opacity: 0.45; pointer-events: none; }
+
+/* ---------- ガラスアイコン ---------- */
+.glass-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px; height: 58px;
+  border-radius: var(--radius-md);
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 4px 16px rgba(2, 8, 30, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  font-size: 1.5rem;
+  position: relative;
+  flex-shrink: 0;
+}
+.glass-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.25), transparent 55%);
+  pointer-events: none;
+}
+.glass-icon.icon-sm { width: 42px; height: 42px; font-size: 1.1rem; border-radius: var(--radius-sm); }
+.glass-icon.icon-lg { width: 76px; height: 76px; font-size: 2rem; border-radius: var(--radius-lg); }
+
+.icon-cyan    { color: var(--accent-cyan);    text-shadow: 0 0 18px rgba(103, 232, 249, 0.7); }
+.icon-blue    { color: var(--accent-blue);    text-shadow: 0 0 18px rgba(96, 165, 250, 0.7); }
+.icon-violet  { color: var(--accent-violet);  text-shadow: 0 0 18px rgba(167, 139, 250, 0.7); }
+.icon-pink    { color: var(--accent-pink);    text-shadow: 0 0 18px rgba(244, 114, 182, 0.7); }
+.icon-emerald { color: var(--accent-emerald); text-shadow: 0 0 18px rgba(52, 211, 153, 0.7); }
+.icon-amber   { color: var(--accent-amber);   text-shadow: 0 0 18px rgba(251, 191, 36, 0.7); }
+.icon-rose    { color: var(--accent-rose);    text-shadow: 0 0 18px rgba(251, 113, 133, 0.7); }
+
+/* ---------- ガラス入力 ---------- */
+.glass-input {
+  width: 100%;
+  padding: 0.9em 1.3em;
+  font-family: inherit;
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 2px 8px rgba(2, 8, 30, 0.2);
+}
+.glass-input::placeholder { color: var(--text-tertiary); }
+.glass-input:focus {
+  border-color: rgba(103, 232, 249, 0.6);
+  box-shadow: 0 0 0 4px rgba(103, 232, 249, 0.14), inset 0 2px 8px rgba(2, 8, 30, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ---------- ガラスバッジ / チップ ---------- */
+.glass-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.32em 0.9em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--text-secondary);
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+}
+.chip-cyan    { color: var(--accent-cyan);    border-color: rgba(103, 232, 249, 0.4); background: rgba(103, 232, 249, 0.1); }
+.chip-violet  { color: var(--accent-violet);  border-color: rgba(167, 139, 250, 0.4); background: rgba(167, 139, 250, 0.1); }
+.chip-pink    { color: var(--accent-pink);    border-color: rgba(244, 114, 182, 0.4); background: rgba(244, 114, 182, 0.1); }
+.chip-emerald { color: var(--accent-emerald); border-color: rgba(52, 211, 153, 0.4);  background: rgba(52, 211, 153, 0.1); }
+.chip-amber   { color: var(--accent-amber);   border-color: rgba(251, 191, 36, 0.4);  background: rgba(251, 191, 36, 0.1); }
+
+/* ---------- プログレスバー ---------- */
+.glass-progress {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--glass-border);
+  overflow: hidden;
+  box-shadow: inset 0 2px 6px rgba(2, 8, 30, 0.3);
+}
+.glass-progress > .bar {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--grad-main);
+  box-shadow: 0 0 14px rgba(129, 140, 248, 0.8);
+  width: 0%;
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  overflow: hidden;
+}
+.glass-progress > .bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: progress-sheen 1.8s linear infinite;
+}
+
+/* ---------- モーダル ---------- */
+.glass-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 10, 28, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+  padding: 20px;
+}
+.glass-modal-overlay.open { opacity: 1; pointer-events: auto; }
+.glass-modal {
+  max-width: 560px;
+  width: 100%;
+  max-height: 86vh;
+  overflow-y: auto;
+  padding: 36px;
+  transform: translateY(28px) scale(0.96);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.glass-modal-overlay.open .glass-modal { transform: translateY(0) scale(1); }
+
+/* ---------- ナビバー ---------- */
+.glass-nav {
+  position: sticky;
+  top: 14px;
+  z-index: 100;
+  margin: 14px auto 0;
+  max-width: 1180px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 22px;
+  border-radius: 999px;
+}
+.glass-nav .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+.glass-nav .nav-link {
+  padding: 0.5em 1.15em;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  border: 1px solid transparent;
+}
+.glass-nav .nav-link:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--glass-border);
+}
+.glass-nav .nav-link.active {
+  color: var(--text-primary);
+  background: linear-gradient(135deg, rgba(103, 232, 249, 0.18), rgba(167, 139, 250, 0.2));
+  border-color: rgba(129, 140, 248, 0.45);
+  box-shadow: 0 0 18px rgba(129, 140, 248, 0.3);
+}
+
+/* ---------- スクロールバー ---------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.04); }
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.28); background-clip: padding-box; }

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>統計 — ION QUEST</title>
+  <meta name="description" content="正答率の推移・モード別成績・苦手イオン分析" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+JP:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/glass.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="hero" style="padding:54px 20px 26px;">
+      <h1 class="anim-fade-in-up"><span class="grad-text">統計</span> & 分析</h1>
+      <p class="hero-sub anim-fade-in-up delay-1">チャレンジ記録から正答率の推移と苦手イオンを可視化</p>
+    </header>
+
+    <!-- サマリー -->
+    <div class="stats-grid">
+      <article class="stat-card glass glass-shine anim-fade-in-up delay-1">
+        <span class="glass-icon icon-cyan"><i class="fa-solid fa-gamepad"></i></span>
+        <div><div class="stat-value" id="st-sessions">0</div><div class="stat-label">総プレイ回数</div></div>
+      </article>
+      <article class="stat-card glass glass-shine anim-fade-in-up delay-2">
+        <span class="glass-icon icon-blue"><i class="fa-solid fa-circle-question"></i></span>
+        <div><div class="stat-value" id="st-questions">0</div><div class="stat-label">総回答数</div></div>
+      </article>
+      <article class="stat-card glass glass-shine anim-fade-in-up delay-3">
+        <span class="glass-icon icon-emerald"><i class="fa-solid fa-bullseye"></i></span>
+        <div><div class="stat-value" id="st-accuracy">0%</div><div class="stat-label">通算正答率</div></div>
+      </article>
+      <article class="stat-card glass glass-shine anim-fade-in-up delay-4">
+        <span class="glass-icon icon-amber"><i class="fa-solid fa-fire"></i></span>
+        <div><div class="stat-value" id="st-combo">0</div><div class="stat-label">最大コンボ記録</div></div>
+      </article>
+    </div>
+
+    <!-- 正答率推移 -->
+    <section class="chart-panel glass glass-shine anim-fade-in-up" aria-label="正答率の推移">
+      <h2 class="section-title"><span class="glass-icon icon-sm icon-cyan"><i class="fa-solid fa-chart-line"></i></span>正答率 & スコアの推移</h2>
+      <div class="chart-box"><canvas id="chart-trend"></canvas></div>
+    </section>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(330px, 1fr)); gap:24px;">
+      <!-- モード別 -->
+      <section class="chart-panel glass glass-shine anim-fade-in-up delay-1" aria-label="モード別正答率">
+        <h2 class="section-title"><span class="glass-icon icon-sm icon-violet"><i class="fa-solid fa-chart-simple"></i></span>モード別 正答率</h2>
+        <div class="chart-box"><canvas id="chart-mode"></canvas></div>
+      </section>
+
+      <!-- 陽陰/価数の内訳 -->
+      <section class="chart-panel glass glass-shine anim-fade-in-up delay-2" aria-label="回答内訳">
+        <h2 class="section-title"><span class="glass-icon icon-sm icon-pink"><i class="fa-solid fa-chart-pie"></i></span>正解 / 不正解の内訳</h2>
+        <div class="chart-box"><canvas id="chart-pie"></canvas></div>
+      </section>
+    </div>
+
+    <!-- 苦手イオン -->
+    <section class="chart-panel glass glass-shine anim-fade-in-up" aria-label="苦手イオンランキング" style="margin-top:24px;">
+      <h2 class="section-title"><span class="glass-icon icon-sm icon-rose"><i class="fa-solid fa-triangle-exclamation"></i></span>苦手イオン ワースト10</h2>
+      <div class="weak-list" id="weak-list">
+        <p style="text-align:center; color:var(--text-tertiary); padding:20px;">データがありません</p>
+      </div>
+    </section>
+
+    <!-- 全履歴 -->
+    <section class="chart-panel glass glass-shine anim-fade-in-up" aria-label="チャレンジ履歴">
+      <h2 class="section-title"><span class="glass-icon icon-sm icon-emerald"><i class="fa-solid fa-clock-rotate-left"></i></span>チャレンジ履歴</h2>
+      <div style="overflow-x:auto;">
+        <table class="history-table">
+          <thead><tr><th>#</th><th>日時</th><th>モード</th><th>スコア</th><th>正解</th><th>正答率</th><th>コンボ</th><th>時間</th></tr></thead>
+          <tbody id="history-tbody">
+            <tr><td colspan="8" style="text-align:center; color:var(--text-tertiary); padding:28px;">記録がありません</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">ION QUEST — イオン式マスター ⚛</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/ions.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/achievements.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/background.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/stats.js"></script>
+</body>
+</html>
